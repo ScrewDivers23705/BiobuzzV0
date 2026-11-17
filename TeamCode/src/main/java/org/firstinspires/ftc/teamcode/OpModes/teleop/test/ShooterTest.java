@@ -30,6 +30,7 @@ public class ShooterTest extends OpMode {
     }
     public void start() {
         shooter.setManualControl(true);
+        shooter.spinDownCommand().schedule();
         shooter.periodic().schedule();
     }
 
@@ -49,6 +50,8 @@ public class ShooterTest extends OpMode {
         telemetry.addData("Current (Amps): ", shooter.getCurrent());
         telemetry.addData("Current Voltage (V): ", shooter.getCurrentVoltage());
         telemetry.addData("control", shooter.isManualControl());
+        telemetry.addData("Calculated Power", shooter.calculateFlywheelPower());
+        telemetry.addData("Active", shooter.isActive());
 
         Fate.log("RPM", shooter.getCurrentRPM());
         Fate.log("target RPM", shooter.getTargetRPM());

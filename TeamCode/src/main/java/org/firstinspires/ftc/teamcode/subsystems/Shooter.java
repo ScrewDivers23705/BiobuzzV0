@@ -21,7 +21,7 @@ public class Shooter {
     private final LazyServo hood;
     private LookUpTable lookUpTable;
 
-    public static double kP = 0, kV = 0, kS = 0; // TODO tune them according to flywheel
+    public static double kP = 0.1, kV = 0.1, kS = 0.1; // TODO tune them according to flywheel
     public static double tolerance = 30; // RPM tolerance for the flywheel to be considered "ready"
 
     // State variables for the shooter
@@ -40,6 +40,7 @@ public class Shooter {
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setPowerTolerance(0.001); // since it's a flywheel we want to be able to adjust the power very precisely
         flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheel.setCustomTicksPerRev(28); // since its a bare motor.
         hood = new LazyServo(hardwareMap, "hood"); // initialize the hood servo
 
         setupLookUpTable(); // setup the lookup table for distance to RPM and hood position

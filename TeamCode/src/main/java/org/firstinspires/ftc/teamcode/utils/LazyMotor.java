@@ -38,6 +38,7 @@ public class LazyMotor implements DcMotorEx {
     private double cachedCurrentMA = 0.0;
     private long lastCurrentReadTimestamp = 0;
     private int currentCacheIntervalMS = 50;
+    private double customTicksPerRev;
 
     // Values for stall detection
     private final LowPassFilter currentFilter = new LowPassFilter(0.3);
@@ -141,6 +142,7 @@ public class LazyMotor implements DcMotorEx {
     @Override
     public void setVelocity(double angularRate, AngleUnit unit) {
         double ticksPerRev = motor.getMotorType().getTicksPerRev();
+        if (customTicksPerRev != 0) ticksPerRev = customTicksPerRev;
         if (ticksPerRev == 0) {
             motor.setVelocity(angularRate, unit);
             return;
@@ -160,6 +162,7 @@ public class LazyMotor implements DcMotorEx {
      */
     public void setVelocityRPM(double rpm, boolean force) {
         double ticksPerRev = motor.getMotorType().getTicksPerRev();
+        if (customTicksPerRev != 0) ticksPerRev = customTicksPerRev;
         if (ticksPerRev == 0) return;
         double ticksPerSecond = (rpm * ticksPerRev) / 60.0;
         setVelocity(ticksPerSecond, force);
@@ -171,6 +174,7 @@ public class LazyMotor implements DcMotorEx {
      */
     public double getVelocityRPM() {
         double ticksPerRev = motor.getMotorType().getTicksPerRev();
+        if (customTicksPerRev != 0) ticksPerRev = customTicksPerRev;
         if (ticksPerRev == 0) return 0;
         return (getVelocity() * 60.0) / ticksPerRev;
     }
@@ -278,6 +282,8 @@ public class LazyMotor implements DcMotorEx {
         return this.direction;
     }
 
+    public void setCustomTicksPerRev(double ticksPerRev) { this.customTicksPerRev = ticksPerRev; }
+    public double getCustomTicksPerRev() { return this.customTicksPerRev; }
     // --- Direct hardware access ---
 
     @Override public int getCurrentPosition() { return motor.getCurrentPosition(); }
