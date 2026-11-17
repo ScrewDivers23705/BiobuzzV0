@@ -45,7 +45,10 @@ public class turretTest extends OpMode {
         if (gamepad1.dpadLeftWasPressed()) { targetAngleDegrees = Turret.minAngleDegrees; }
         if (gamepad1.dpadRightWasPressed()) { targetAngleDegrees = Turret.maxAngleDegrees; }
 
+        targetAngleDegrees += 2;
+        targetAngleDegrees = normalizeAngle(targetAngleDegrees);
         turret.setTargetAngleDegrees(targetAngleDegrees);
+
         Scheduler.execute();
 
         telemetry.addData("Target Angle (deg)", turret.getTargetAngleDegrees());
@@ -58,5 +61,14 @@ public class turretTest extends OpMode {
         }
         telemetry.update();
 
+    }
+    private double normalizeAngle(double degrees) {
+        double angle = degrees % 360.0;
+        if (angle > 180.0) {
+            angle -= 360.0;
+        } else if (angle <= -180.0) {
+            angle += 360.0;
+        }
+        return angle;
     }
 }

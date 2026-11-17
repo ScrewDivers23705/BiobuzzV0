@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utils.LazyMotor;
@@ -38,7 +39,7 @@ public class Shooter {
         flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); // set to run without encoder for our own PIDFs control
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setPowerTolerance(0.001); // since it's a flywheel we want to be able to adjust the power very precisely
-
+        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
         hood = new LazyServo(hardwareMap, "hood"); // initialize the hood servo
 
         setupLookUpTable(); // setup the lookup table for distance to RPM and hood position
