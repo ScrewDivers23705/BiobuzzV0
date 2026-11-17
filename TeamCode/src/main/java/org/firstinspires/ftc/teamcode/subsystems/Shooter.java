@@ -21,7 +21,7 @@ public class Shooter {
     private final LazyServo hood;
     private LookUpTable lookUpTable;
 
-    public static double kP = 0.1, kV = 0.1, kS = 0.1; // TODO tune them according to flywheel
+    public static double kP = 0.001, kV = 0.000177, kS = 0.0445; // TODO tune them according to flywheel
     public static double tolerance = 30; // RPM tolerance for the flywheel to be considered "ready"
 
     // State variables for the shooter
@@ -39,7 +39,7 @@ public class Shooter {
         flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); // set to run without encoder for our own PIDFs control
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setPowerTolerance(0.001); // since it's a flywheel we want to be able to adjust the power very precisely
-        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheel.setCustomTicksPerRev(28); // since its a bare motor.
         hood = new LazyServo(hardwareMap, "hood"); // initialize the hood servo
 
