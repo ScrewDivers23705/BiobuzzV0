@@ -45,7 +45,7 @@ public class turretTest extends OpMode {
         if (gamepad1.dpadLeftWasPressed()) { targetAngleDegrees = Turret.minAngleDegrees; }
         if (gamepad1.dpadRightWasPressed()) { targetAngleDegrees = Turret.maxAngleDegrees; }
 
-        targetAngleDegrees += 2;
+        //targetAngleDegrees += 1.5;
         targetAngleDegrees = normalizeAngle(targetAngleDegrees);
         turret.setTargetAngleDegrees(targetAngleDegrees);
 

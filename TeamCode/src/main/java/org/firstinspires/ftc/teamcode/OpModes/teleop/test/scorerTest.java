@@ -6,6 +6,7 @@ import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import gay.zharel.fateweaver.flight.FateFtcTelemetry;
@@ -27,6 +28,10 @@ public class scorerTest extends OpMode {
 
     public static double RPM = 0;
     public static double hoodPosition = 0;
+
+    private final Timer loop = new Timer();  // make timer object for looptime calculation
+    public double loops = 0, lastLoop = 0, loopTime = 1; // make loopTime values for calculation
+
 
     @Override
     public void init() {
@@ -57,15 +62,35 @@ public class scorerTest extends OpMode {
     public void loop() {
         Scheduler.execute();
 
+        loops++;
+
+        if (lastLoop == 0) {
+            lastLoop = loop.milliseconds();
+        }
+
+        if (loops >= 25) { // only calculate looptime after 25 loops to avoid initial startup lag
+            double curTime = loop.milliseconds(); // get the current time in milliseconds
+            loopTime = (curTime - lastLoop) / loops; // calculate the average looptime in milliseconds
+            lastLoop = curTime; // set lastLoop to the current time for the next calculation
+            loops = 0; // reset loops for the next calculation
+        }
+
         scorer.periodic(Alliance.RED, new Pose(X, Y, heading));
 
         shooter.setTargetRPM(RPM);
         shooter.setTargetHoodPosition(hoodPosition);
 
+        if (gamepad1.dpad_up) { shooter.spinUpCommand().schedule(); }
+        if (gamepad1.dpad_down) { shooter.spinDownCommand().schedule(); }
+
+
         if (gamepad1.rightBumperWasPressed()) {
             scorer.shootCommand().schedule();
         }
 
+        telemetry.addData("looptime", loopTime);
+        telemetry.addData("looptime (hz)", 1000 / loopTime );
+        telemetry.addLine("======================================================================");
         telemetry.addData("Shooter Distance (cm)", shooter.getDistance());
         telemetry.addData("RPM: ", shooter.getCurrentRPM());
         telemetry.addData("target RPM: ", shooter.getTargetRPM());

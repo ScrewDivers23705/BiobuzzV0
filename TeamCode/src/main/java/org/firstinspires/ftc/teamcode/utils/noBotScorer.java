@@ -20,8 +20,8 @@ public class noBotScorer {
     private final Turret turret;
 
     // ========================== Hive Constants ==========================
-    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(58,55);
-    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(58, 83);
+    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(67,56);
+    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(67, 83);
     private final static Vector BLUE_AUDIENCE_HIVE_POSITION = new Vector(83, 55);
     private final static Vector BLUE_OPPOSITE_HIVE_POSITION = new Vector(83, 83);
     private Vector currentHivePosition = RED_AUDIENCE_HIVE_POSITION;
