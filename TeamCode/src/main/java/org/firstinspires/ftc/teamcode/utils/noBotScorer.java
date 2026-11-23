@@ -20,14 +20,15 @@ public class noBotScorer {
     private final Turret turret;
 
     // ========================== Hive Constants ==========================
-    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(67,56);
-    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(67, 83);
-    private final static Vector BLUE_AUDIENCE_HIVE_POSITION = new Vector(83, 55);
-    private final static Vector BLUE_OPPOSITE_HIVE_POSITION = new Vector(83, 83);
+    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(58,56);
+    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(58, 86);
+    private final static Vector BLUE_AUDIENCE_HIVE_POSITION = new Vector(83, 56);
+    private final static Vector BLUE_OPPOSITE_HIVE_POSITION = new Vector(83, 86);
     private Vector currentHivePosition = RED_AUDIENCE_HIVE_POSITION;
     private double distanceCm = 0.0;
     private double turretDeg = 0.0;
     private Vector virtualPos = new Vector(0,0);
+    public static double aimShiftGain = 0.1;
     // ========================== Commands ==========================
     private Command shoot;
     public noBotScorer(Shooter shooter, Turret turret) {
@@ -51,7 +52,16 @@ public class noBotScorer {
 
         // calculate distance and angle to target hive position from virtual robot position
         double distanceToHive = virtualRobotPosition.distance(currentHivePosition) * 2.54; // convert from inches to centimeters
-        double angleToHive = Math.toDegrees(Math.atan2(currentHivePosition.elements[1] - virtualRobotPosition.elements[1], currentHivePosition.elements[0] - virtualRobotPosition.elements[0]));
+
+        double relativeX = virtualRobotPosition.elements[0] - currentHivePosition.elements[0];
+
+        // Shift the target opposite the robot's side
+        double targetX = currentHivePosition.elements[0] - relativeX * aimShiftGain;
+
+        double angleToHive = Math.toDegrees(Math.atan2(
+                currentHivePosition.elements[1] - virtualRobotPosition.elements[1],
+                targetX - virtualRobotPosition.elements[0]
+        ));
 
         // calculate turret angle to target hive position based on robot heading and angle to hive
         double robotHeading = Math.toDegrees(pose.heading());
@@ -109,5 +119,11 @@ public class noBotScorer {
     public Vector getVirtualPosition() { return virtualPos; }
     public Vector getHivePosition() { return currentHivePosition; }
 
+    public double lerp(double start, double end, double t) {
+        return start + (end - start) * Math.max(0.0, Math.min(1.0,t));
+    }
+    public double invlerp(double start, double end, double val) {
+        return Math.max(0.0, Math.min(1.0,(val - start) / (end - start)));
+    }
 
 }
