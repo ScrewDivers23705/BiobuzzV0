@@ -119,11 +119,4 @@ public class noBotScorer {
     public Vector getVirtualPosition() { return virtualPos; }
     public Vector getHivePosition() { return currentHivePosition; }
 
-    public double lerp(double start, double end, double t) {
-        return start + (end - start) * Math.max(0.0, Math.min(1.0,t));
-    }
-    public double invlerp(double start, double end, double val) {
-        return Math.max(0.0, Math.min(1.0,(val - start) / (end - start)));
-    }
-
 }

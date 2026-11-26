@@ -10,6 +10,7 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import gay.zharel.fateweaver.flight.FateFtcTelemetry;
+import gay.zharel.fateweaver.telemetry.Fate;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
@@ -100,12 +101,16 @@ public class scorerTest extends OpMode {
         telemetry.addData("control", shooter.isManualControl());
         telemetry.addData("Calculated Power", shooter.calculateFlywheelPower());
         telemetry.addData("Active", shooter.isActive());
+        telemetry.addData("Is Ready", shooter.isReady());
         telemetry.addLine("======================================================================");
         telemetry.addData("Turret Angle (deg)", turret.getCurrentAngleDegrees());
         telemetry.addData("Turret Angle estiamted (deg)", turret.getEstimatedAngle());
         telemetry.addData("Turret Target Angle (deg)", turret.getTargetAngleDegrees());
         telemetry.addLine("======================================================================");
         telemetry.update();
+
+        Fate.log("current RPM:", shooter.getCurrentRPM());
+        Fate.log("Target RPM:", shooter.getTargetRPM());
     }
 
 

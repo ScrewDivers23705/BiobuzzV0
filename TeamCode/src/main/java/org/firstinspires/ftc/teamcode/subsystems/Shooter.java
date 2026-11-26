@@ -21,7 +21,7 @@ public class Shooter {
     private final LazyServo hood;
     private LookUpTable lookUpTable;
 
-    public static double kP = 0.001, kV = 0.000177, kS = 0.0445; // TODO tune them according to flywheel
+    public static double kP = 0.0008, kV = 0.000175, kS = 0.0445; // TODO tune them according to flywheel
     public static double tolerance = 30; // RPM tolerance for the flywheel to be considered "ready"
 
     // State variables for the shooter
