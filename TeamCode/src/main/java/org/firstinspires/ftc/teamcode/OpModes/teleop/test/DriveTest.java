@@ -19,7 +19,6 @@ public class DriveTest extends OpMode {
         right_back = new LazyMotor(hardwareMap, "right_back");
         right_front = new LazyMotor(hardwareMap, "right_front");
 
-        left_back.setDirection(DcMotorSimple.Direction.REVERSE);
         left_front.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
