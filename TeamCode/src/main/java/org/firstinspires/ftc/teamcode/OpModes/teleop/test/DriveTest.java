@@ -1,30 +1,30 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
 
+import android.sax.TextElementListener;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.utils.LazyMotor;
 
 @TeleOp
 public class DriveTest extends OpMode {
-    private LazyMotor left_back, left_front, right_back, right_front;
+    private Follower follower;
+
     private final Timer loop = new Timer();
     public double loops = 0, lastLoop = 0, loopTime = 1;
 
     @Override
     public void init() {
-        left_back = new LazyMotor(hardwareMap, "left_back");
-        left_front = new LazyMotor(hardwareMap, "left_front");
-        right_back = new LazyMotor(hardwareMap, "right_back");
-        right_front = new LazyMotor(hardwareMap, "right_front");
-
-        left_front.setDirection(DcMotorSimple.Direction.REVERSE);
+        follower = Constants.create(hardwareMap);
     }
 
     public void loop() {
-        mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-
+        ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        follower.update();
 
         if (lastLoop == 0) {
             lastLoop = loop.milliseconds();
@@ -42,15 +42,10 @@ public class DriveTest extends OpMode {
         telemetry.addData("Forward: ", gamepad1.left_stick_y);
         telemetry.addData("strafe: ", gamepad1.left_stick_x);
         telemetry.addData("rotate: ", gamepad1.right_stick_x);
+        telemetry.addData("X: ", follower.pose().x());
+        telemetry.addData("Y: ", follower.pose().y());
+        telemetry.addData("heading", follower.pose().heading());
         telemetry.update();
 
-    }
-
-    public void mecanumDrive(double forward, double strafe, double turn) {
-        double denom = Math.max(Math.abs(forward) + Math.abs(strafe) + Math.abs(turn), 1);
-        left_back.setPower((forward - strafe + turn) / denom);
-        left_front.setPower((forward + strafe + turn) / denom);
-        right_back.setPower((forward + strafe - turn) / denom);
-        right_front.setPower((forward - strafe - turn) / denom);
     }
 }
