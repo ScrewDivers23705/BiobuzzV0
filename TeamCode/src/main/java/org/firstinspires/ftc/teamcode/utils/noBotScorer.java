@@ -18,7 +18,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 public class noBotScorer {
     private final Shooter shooter;
     private final Turret turret;
-
+    private final Follower follower;
     // ========================== Hive Constants ==========================
     private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(58,56);
     private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(58, 86);
@@ -31,17 +31,19 @@ public class noBotScorer {
     public static double aimShiftGain = 0.1;
     // ========================== Commands ==========================
     private Command shoot;
-    public noBotScorer(Shooter shooter, Turret turret) {
+    public noBotScorer(Shooter shooter, Turret turret, Follower follower) {
         this.shooter = shooter;
         this.turret = turret;
+        this.follower = follower;
     }
 
     /** this method calculates the distance and angle to the target hive and sets the shooter and turret for it.
      * @param alliance the alliance of the robot, used to determine which hive to target
      */
-    public void periodic(Alliance alliance, Pose pose) {
+    public void periodic(Alliance alliance) {
+        Pose pose = follower.pose();
         // get current robot state
-        Vector robotVelocity = new Vector(0, 0); //new Vector(follower.velocity().vx, follower.velocity().vy);
+        Vector robotVelocity = new Vector(follower.velocity().vx, follower.velocity().vy);
 
         // determine current target hive position based on alliance and robot position
         if (alliance == Alliance.RED) { currentHivePosition = ( pose.y() >= 70.75) ? RED_OPPOSITE_HIVE_POSITION : RED_AUDIENCE_HIVE_POSITION;}

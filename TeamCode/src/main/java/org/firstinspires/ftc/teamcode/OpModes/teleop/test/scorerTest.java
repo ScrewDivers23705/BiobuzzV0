@@ -16,11 +16,14 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
 import org.firstinspires.ftc.teamcode.utils.noBotScorer;
 
+import static org.firstinspires.ftc.teamcode.pedro.Constants.create;
+
 @Config
 @TeleOp(name = "Scorer Test", group = "test")
 public class scorerTest extends OpMode {
     private Shooter shooter;
     private Turret turret;
+    private Follower follower;
     private noBotScorer scorer;
 
     public static double X = 0;
@@ -40,10 +43,10 @@ public class scorerTest extends OpMode {
 
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
-
+        follower = create(hardwareMap);
         shooter.setManualControl(true);
 
-        scorer = new noBotScorer(shooter, turret);
+        scorer = new noBotScorer(shooter, turret, follower);
 
         telemetry = new MultipleTelemetry(
                 super.telemetry,
@@ -76,7 +79,7 @@ public class scorerTest extends OpMode {
             loops = 0; // reset loops for the next calculation
         }
 
-        scorer.periodic(Alliance.RED, new Pose(X, Y, heading));
+        scorer.periodic(Alliance.RED);
 
         shooter.setTargetRPM(RPM);
         shooter.setTargetHoodPosition(hoodPosition);
@@ -107,10 +110,18 @@ public class scorerTest extends OpMode {
         telemetry.addData("Turret Angle estiamted (deg)", turret.getEstimatedAngle());
         telemetry.addData("Turret Target Angle (deg)", turret.getTargetAngleDegrees());
         telemetry.addLine("======================================================================");
+        telemetry.addData("Pose (X)", follower.pose().x());
+        telemetry.addData("Pose (Y)", follower.pose().y());
+        telemetry.addData("Pose (heading)", follower.pose().heading());
+        telemetry.addLine("======================================================================");
+
         telemetry.update();
 
         Fate.log("current RPM:", shooter.getCurrentRPM());
         Fate.log("Target RPM:", shooter.getTargetRPM());
+        Fate.log("X", follower.pose().x());
+        Fate.log("Y", follower.pose().y());
+        Fate.log("heading", follower.pose().heading());
     }
 
 
