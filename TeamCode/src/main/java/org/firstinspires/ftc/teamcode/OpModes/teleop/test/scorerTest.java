@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Timer;
@@ -46,6 +47,8 @@ public class scorerTest extends OpMode {
         follower = create(hardwareMap);
         shooter.setManualControl(true);
 
+        follower.setPose(new Pose(5,8,0));
+
         scorer = new noBotScorer(shooter, turret, follower);
 
         telemetry = new MultipleTelemetry(
@@ -79,6 +82,8 @@ public class scorerTest extends OpMode {
             loops = 0; // reset loops for the next calculation
         }
 
+        ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, gamepad1.right_stick_x);
+
         scorer.periodic(Alliance.RED);
 
         shooter.setTargetRPM(RPM);
@@ -91,6 +96,7 @@ public class scorerTest extends OpMode {
         if (gamepad1.rightBumperWasPressed()) {
             scorer.shootCommand().schedule();
         }
+
 
         telemetry.addData("looptime", loopTime);
         telemetry.addData("looptime (hz)", 1000 / loopTime );
@@ -116,6 +122,7 @@ public class scorerTest extends OpMode {
         telemetry.addLine("======================================================================");
 
         telemetry.update();
+        follower.update();
 
         Fate.log("current RPM:", shooter.getCurrentRPM());
         Fate.log("Target RPM:", shooter.getTargetRPM());

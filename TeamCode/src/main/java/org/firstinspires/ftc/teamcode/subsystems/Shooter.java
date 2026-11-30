@@ -39,7 +39,7 @@ public class Shooter {
         flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); // set to run without encoder for our own PIDFs control
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setPowerTolerance(0.001); // since it's a flywheel we want to be able to adjust the power very precisely
-        flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
         flywheel.setCustomTicksPerRev(28); // since its a bare motor.
         hood = new LazyServo(hardwareMap, "hood"); // initialize the hood servo
 
@@ -83,7 +83,7 @@ public class Shooter {
     private void setupLookUpTable() {
         this.lookUpTable = new LookUpTable(2); // 2 outputs: RPM and hood position
         // Add entries to the lookup table (distance in cm, RPM, hood position)
-        lookUpTable.add(140, 3700, 0.25); // 140cm: 3700 RPM, hood position 0.25 for exmaple
+        lookUpTable.add(127, 3375, 0.32); // 127cm: 3375 RPM, hood position 0.32 for exmaple
         lookUpTable.add(190,3840,0.16);
         //TODO find acutal points for the lookuptable
     }

@@ -85,7 +85,7 @@ public class auton extends LinearOpMode {
     }
 
     public Path path4() {
-        return Paths.line(point3, point4).reverseTangent()/+--;
+        return Paths.line(point3, point4).reverseTangent();
     }
 
     public Path path5() {
