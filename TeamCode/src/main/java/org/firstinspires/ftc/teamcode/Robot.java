@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
 import org.firstinspires.ftc.teamcode.utils.Scorer;
@@ -26,6 +27,7 @@ public class Robot {
     private final VoltageSensor voltageSensor;
     public Follower follower; // make follower public so it can be accessed in opmodes
     public Intake intake; // make intake public so it can be accessed in opmodes
+    public Transfer transfer; // make transfer public so it can be accessed in opmodes
     public Shooter shooter; // make shooter public so it can be accessed in opmodes
     public Turret turret; // make turret public so it can be accessed in opmodes
     public Scorer scorer; // make scorer public so it can be accessed in opmodes
@@ -58,6 +60,7 @@ public class Robot {
         intake = new Intake(hardwareMap); // create the intake object using the hardwareMap passed in from the opmode
         shooter = new Shooter(hardwareMap); // create the shooter object using the hardwareMap passed in from the opmode
         turret = new Turret(hardwareMap); // create the turret object using the hardwareMap passed in from the opmode
+        transfer = new Transfer(hardwareMap); // create the transfer object using the hardwareMap passed in from the opmode
 
         scorer = new Scorer(this); // create the scorer object using the robot
 
