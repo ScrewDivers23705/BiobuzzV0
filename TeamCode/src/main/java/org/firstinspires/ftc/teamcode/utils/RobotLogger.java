@@ -11,6 +11,7 @@ public class RobotLogger {
     private boolean logTurret = false;
     private boolean logScorer = false;
     private boolean logFollower = false;
+    private boolean logTransfer = false;
     private boolean logCurrent = false;
 
     public RobotLogger(Robot robot) {
@@ -24,6 +25,10 @@ public class RobotLogger {
         Fate.log("Intake/Color/R", robot.intake.red);
         Fate.log("Intake/Color/G", robot.intake.green);
         Fate.log("Intake/Color/B", robot.intake.blue);
+    }
+    private void updateTransfer() {
+        Fate.log("Transfer/Power", robot.transfer.getPower());
+        Fate.log("Transfer/BlockerPosition", robot.transfer.getBlockerPosition());
     }
     private void updateShooter() {
         Fate.log("Shooter/Active", robot.shooter.isActive());
@@ -64,6 +69,7 @@ public class RobotLogger {
         Fate.log("Alliance", robot.alliance.toString());
 
         if (logIntake) updateIntake();
+        if (logTransfer) updateTransfer();
         if (logShooter) updateShooter();
         if (logTurret) updateTurret();
         if (logScorer) updateScorer();
@@ -73,6 +79,7 @@ public class RobotLogger {
     }
 
     public void setIntakeLogging(boolean log) { logIntake = log; }
+    public void setTransferLogging(boolean log) { logTransfer = log; }
     public void setShooterLogging(boolean log) { logShooter = log; }
     public void setTurretLogging(boolean log) { logTurret = log; }
     public void setScorerLogging(boolean log) { logScorer = log; }
