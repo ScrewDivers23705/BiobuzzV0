@@ -104,7 +104,7 @@ public class noBotScorer {
             shoot = sequential(
                     shooter.spinUpCommand(), //start running flywheel
                     loop(sequential(
-                            //waitUntil(this::ready), // wait until finished spinning up and turret is ready
+                            waitUntil(this::ready) // wait until finished spinning up and turret is ready
                             //robot.intake.feedCommand().until(() -> !ready())
                     ))
             ).setPriority(1);

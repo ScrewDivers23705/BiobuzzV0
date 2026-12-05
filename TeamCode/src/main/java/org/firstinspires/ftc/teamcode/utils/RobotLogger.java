@@ -20,11 +20,7 @@ public class RobotLogger {
 
     private void updateIntake() {
         Fate.log("Intake/State", robot.intake.isActive() ? "Active" : "Inactive");
-        Fate.log("Intake/LeftSensor/Detected", robot.intake.leftDetected);
-        Fate.log("Intake/RightSensor/Detected", robot.intake.rightDetected);
-        Fate.log("Intake/Color/R", robot.intake.red);
-        Fate.log("Intake/Color/G", robot.intake.green);
-        Fate.log("Intake/Color/B", robot.intake.blue);
+        Fate.log("Intake/Power", robot.intake.getCurrent());
     }
     private void updateTransfer() {
         Fate.log("Transfer/Power", robot.transfer.getPower());

@@ -16,10 +16,10 @@ public class Scorer {
     private final Robot robot;
 
     // ========================== Hive Constants ==========================
-    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(58,55);
-    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(58, 83);
-    private final static Vector BLUE_AUDIENCE_HIVE_POSITION = new Vector(83, 55);
-    private final static Vector BLUE_OPPOSITE_HIVE_POSITION = new Vector(83, 83);
+    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(58,56);
+    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(58, 86);
+    private final static Vector BLUE_AUDIENCE_HIVE_POSITION = new Vector(83, 56);
+    private final static Vector BLUE_OPPOSITE_HIVE_POSITION = new Vector(83, 86);
     private Vector currentHivePosition = RED_AUDIENCE_HIVE_POSITION;
     private double distanceCm = 0.0;
     private double turretDeg = 0.0;
@@ -90,7 +90,8 @@ public class Scorer {
                 robot.shooter.spinUpCommand(), //start running flywheel
                 loop(sequential(
                     waitUntil(this::ready), // wait until finished spinning up and turret is ready
-                    robot.intake.feedCommand().until(() -> !ready())
+                    robot.intake.feedCommand().until(() -> !ready()),
+                    robot.transfer.shootCommand() // shoot the balls
                 ))
             ).setPriority(1);
         }
