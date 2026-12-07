@@ -1,14 +1,11 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
 
-import android.sax.TextElementListener;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.utils.LazyMotor;
 
 @TeleOp
 public class DriveTest extends OpMode {
