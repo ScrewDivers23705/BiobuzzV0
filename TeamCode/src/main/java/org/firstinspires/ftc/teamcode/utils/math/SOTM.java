@@ -17,7 +17,7 @@ public class SOTM {
      */
     private static double calculateTOF(Vector robotPosition, Vector goalPosition) {
         double distance = robotPosition.distance(goalPosition);
-        return (distance * 0.005) + 0.5; // TODO: tune this calculation
+        return (distance * 0.0009) + 0.3; // TODO: tune this calculation
     }
 
     /**
