@@ -100,7 +100,6 @@ public class Robot {
 
     /** Start method for the robot. should be called once in the start() of the opmode to schedule all the periodic subsystem comamnds. */
     public void start(){
-        intake.setAlliance(alliance);
         Scheduler.schedule(
             shooter.periodic(),// update the shooter object to update the shooter's state
             turret.periodic(), // update the turret object to update the turret's state
