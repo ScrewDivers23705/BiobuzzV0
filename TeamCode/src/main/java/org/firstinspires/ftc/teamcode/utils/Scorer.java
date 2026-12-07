@@ -88,10 +88,9 @@ public class Scorer {
         if (shoot == null) {
             shoot = sequential(
                 robot.shooter.spinUpCommand(), //start running flywheel
-                loop(sequential(
-                    waitUntil(this::ready), // wait until finished spinning up and turret is ready
-                    robot.intake.feedCommand().until(() -> !ready())
-                ))
+                waitUntil(this::ready), // wait until finished spinning up and turret is ready
+                robot.transfer.shootCommand(),
+                robot.intake.feedCommand().until(() -> !ready())
             ).setPriority(1);
         }
         return shoot;

@@ -23,7 +23,7 @@ public class DriveTest extends OpMode {
     }
 
     public void loop() {
-        ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         follower.update();
 
         if (lastLoop == 0) {
