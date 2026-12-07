@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -26,8 +27,6 @@ public class Intake {
     /** Hardware components */
     private final LazyMotor intakeMotor;
     private final LazyServo rampServo;
-    private final RevColorSensorV3 leftSensor;
-    private final RevColorSensorV3 rightSensor;
 
     /** State variables */
     public static double intakePower = 1.0; // power for intake
@@ -47,10 +46,9 @@ public class Intake {
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = new LazyMotor(hardwareMap, "intake");
         intakeMotor.setPowerTolerance(0.05); // since it's an intake we don't need to be precise with the power
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         rampServo = new LazyServo(hardwareMap, "ramp");
-        leftSensor = hardwareMap.get(RevColorSensorV3.class, "left_sensor");
-        rightSensor = hardwareMap.get(RevColorSensorV3.class, "right_sensor");
     }
 
     private void set(double power) {
@@ -84,40 +82,12 @@ public class Intake {
     private boolean isDetected(RevColorSensorV3 sensor) {
         return sensor.getDistance(DistanceUnit.CM) < detectionDistance;
     }
-    private boolean isOpposingColor(RevColorSensorV3 sensor) {
-        if (isDetected(sensor)) {
-            if (sensor == leftSensor) {
-                leftDetected = true;
-            }
-            else if (sensor == rightSensor) {
-                rightDetected = true;
-            }
-
-            red = sensor.red();
-            green = sensor.green();
-            blue = sensor.blue();
-
-            if (red > blue && green > blue) { // check if the color is yellow (red and green are high, blue is low)
-                return false;
-            }
-            if (alliance == Alliance.BLUE) {
-                return red > blue;
-            }
-            return blue > red;
-        }
-        return false;
-    }
 
     public Command periodic() {
         return infinite(() -> {
             loopCounter++;
             if (loopCounter % 25 == 0 && active) { // only check every 25 loops to avoid high looptimes
-                if (isOpposingColor(leftSensor) || isOpposingColor(rightSensor)) {
-                    this.reverse();
-                }
-                else {
                     this.intake();
-                }
             }
         })
         .requiring(intakeMotor)

@@ -1,0 +1,43 @@
+package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Transfer;
+
+@TeleOp(name = "Transfer Test", group = "test")
+public class TransferTest extends OpMode {
+    Transfer transfer;
+    Intake intake;
+
+    public void init(){
+        transfer = new Transfer(hardwareMap);
+        intake = new Intake(hardwareMap);
+    }
+
+    public void loop(){
+        if(gamepad1.triangleWasPressed()){
+            transfer.transferCommand().schedule();
+        }
+        if(gamepad1.crossWasPressed()){
+            transfer.disableTransferCommand().schedule();
+        }
+        if(gamepad1.squareWasPressed()){
+            transfer.reverseTransferCommand().schedule();
+        }
+
+        if (gamepad1.dpadUpWasPressed()) {
+            intake.intakeCommand().schedule();
+        }
+        if (gamepad1.dpadDownWasPressed()) {
+            intake.stopCommand().schedule();
+        }
+        if (gamepad1.dpadLeftWasPressed()) {
+            intake.reverseCommand().schedule();
+        }
+
+        telemetry.addData("transfer current ", transfer.getPower());
+        telemetry.addData("intake current ", intake.getCurrent());
+        telemetry.update();
+    }
+}
