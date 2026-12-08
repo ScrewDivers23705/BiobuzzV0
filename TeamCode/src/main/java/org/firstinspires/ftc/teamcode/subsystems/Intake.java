@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utils.LazyMotor;
@@ -39,6 +40,7 @@ public class Intake {
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = new LazyMotor(hardwareMap, "intake");
         intakeMotor.setPowerTolerance(0.05); // since it's an intake we don't need to be precise with the power
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         rampServo = new LazyServo(hardwareMap, "ramp");
     }
