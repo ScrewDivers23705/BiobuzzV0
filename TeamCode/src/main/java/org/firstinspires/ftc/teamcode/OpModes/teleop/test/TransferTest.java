@@ -3,16 +3,26 @@ package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 
 @TeleOp(name = "Transfer Test", group = "test")
 public class TransferTest extends OpMode {
     Transfer transfer;
     Intake intake;
+    Shooter shooter;
 
     public void init(){
         transfer = new Transfer(hardwareMap);
         intake = new Intake(hardwareMap);
+        shooter = new Shooter(hardwareMap);
+        shooter.setDistance(130);
+    }
+    public void start(){
+        transfer.disableTransferCommand().schedule();
+        intake.stopCommand().schedule();
+        shooter.spinDownCommand().schedule();
+        shooter.periodic().schedule();
     }
 
     public void loop(){
@@ -34,6 +44,12 @@ public class TransferTest extends OpMode {
         }
         if (gamepad1.dpadLeftWasPressed()) {
             intake.reverseCommand().schedule();
+        }
+        if (gamepad1.rightTriggerWasPressed()) {
+            shooter.spinUpCommand().schedule();
+        }
+        if (gamepad1.leftTriggerWasPressed()) {
+            shooter.spinDownCommand().schedule();
         }
 
         telemetry.addData("transfer current ", transfer.getPower());
