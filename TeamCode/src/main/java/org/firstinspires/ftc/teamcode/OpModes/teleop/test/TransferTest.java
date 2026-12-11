@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
 
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -54,6 +55,10 @@ public class TransferTest extends OpMode {
 
         telemetry.addData("transfer current ", transfer.getPower());
         telemetry.addData("intake current ", intake.getCurrent());
+        telemetry.addData("shooter current", shooter.getCurrent());
+        telemetry.addData("shooter rpm", shooter.getCurrentRPM());
+
+        Scheduler.execute();
         telemetry.update();
     }
 }
