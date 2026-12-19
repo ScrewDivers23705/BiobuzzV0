@@ -52,6 +52,12 @@ public class TransferTest extends OpMode {
         if (gamepad1.leftTriggerWasPressed()) {
             shooter.spinDownCommand().schedule();
         }
+        if (gamepad1.leftBumperWasPressed()) {
+            transfer.blockerPassCommand().schedule();
+        }
+        if (gamepad1.rightBumperWasPressed()) {
+            transfer.blockerBlockCommand().schedule();
+        }
 
         telemetry.addData("transfer current ", transfer.getPower());
         telemetry.addData("intake current ", intake.getCurrent());
