@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
 
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.vision.AprilTagVision;
 import org.firstinspires.ftc.teamcode.utils.Alliance;
 
+@Disabled
 @TeleOp
 public class visionTest extends OpMode {
     AprilTagVision vision;

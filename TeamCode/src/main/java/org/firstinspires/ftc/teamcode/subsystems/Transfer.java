@@ -60,7 +60,7 @@ public class Transfer {
             () -> pass())
             .then(waitMs(200))
             .then(instant(() -> on()))
-            .then(waitMs(1500))
+            .then(waitMs(2000))
             .then(instant(() -> off()))
             .then(waitMs(500))
             .then(instant(() -> block()))

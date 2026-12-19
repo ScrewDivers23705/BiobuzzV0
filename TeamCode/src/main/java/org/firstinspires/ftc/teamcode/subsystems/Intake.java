@@ -14,8 +14,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utils.LazyMotor;
 import org.firstinspires.ftc.teamcode.utils.LazyServo;
 
-import static com.pedropathing.ivy.commands.Commands.infinite;
-import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 enum IntakeState {
     INTAKE,
@@ -150,10 +150,10 @@ public class Intake {
         return intakeMotor.getCurrent(CurrentUnit.AMPS);
     }
     public Command feedCommand() { // feed command for the shooteing sequence
-        return Command.build()
-                .requiring(intakeMotor)
-                .setStart(this::intake)
-                .setDone(() -> false)
-                .setEnd(c -> stop());
+        return instant(
+                 this::intake)
+                .then(waitMs(2000))
+                .then(stopCommand())
+            .setInterruptedBehavior(InterruptedBehavior.END);
     }
 }

@@ -1,9 +1,10 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import gay.zharel.fateweaver.telemetry.Fate;
-
+@Disabled
 @TeleOp(name = "FateWeaver Test")
 public class FateWeaverTest extends OpMode {
     @Override

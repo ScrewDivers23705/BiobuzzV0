@@ -19,8 +19,12 @@ public class RobotLogger {
     }
 
     private void updateIntake() {
-        Fate.log("Intake/State", robot.intake.isActive() ? "Active" : "Inactive");
-        Fate.log("Intake/Power", robot.intake.getCurrent());
+        Fate.log("Intake/State", robot.intake.getState());
+        Fate.log("Intake/Current", robot.intake.getCurrent());
+        Fate.log("Intake/Color/name", robot.intake.colorString);
+        Fate.log("Intake/Color/Hue", robot.intake.hsvValues[0]);
+        Fate.log("Intake/Color/Saturation", robot.intake.hsvValues[1]);
+        Fate.log("Intake/Color/Value", robot.intake.hsvValues[2]);
     }
     private void updateTransfer() {
         Fate.log("Transfer/Power", robot.transfer.getPower());
