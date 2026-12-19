@@ -81,5 +81,6 @@ public abstract class CommandOpMode extends OpMode {
     @Override
     public void stop() {
         robot.savePose(robot.follower.pose());
+        Scheduler.reset();
     }
 }

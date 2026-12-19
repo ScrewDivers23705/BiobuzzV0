@@ -1,10 +1,15 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import android.graphics.Color;
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
+import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utils.LazyMotor;
 import org.firstinspires.ftc.teamcode.utils.LazyServo;
@@ -12,7 +17,11 @@ import org.firstinspires.ftc.teamcode.utils.LazyServo;
 import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.parallel;
-
+enum IntakeState {
+    INTAKE,
+    REVERSE,
+    STOPPED
+}
 /**
  * Intake subsystem for the robot.
  * This class manages the intake motor and color sensors.
@@ -24,17 +33,18 @@ public class Intake {
     /** Hardware components */
     private final LazyMotor intakeMotor;
     private final LazyServo rampServo;
-
+    private final RevColorSensorV3 colorSensor;
     /** State variables */
     public static double intakePower = 1.0; // power for intake
     public static double disabledPower = 0.0; // power for disabled intake
     public static double reversePower = -1.0; // power for reverse intake
     public static double rampLowered = 0.0; // position for ramp lowered
     public static double rampRaised = 1.0; // position for ramp raised
-    public static double detectionDistance = 8.0; // distance in cm for object detection
     private int loopCounter = 0; // loop counter for periodic checks
-    private boolean active = false; // whether the intake is active
+    public float[] hsvValues = new float[3];
+    public String colorString = "Unknown";
 
+    private IntakeState intakeState = IntakeState.STOPPED; // current state of the intake
     /** Sensor variables */
 
     public Intake(HardwareMap hardwareMap) {
@@ -43,22 +53,15 @@ public class Intake {
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         rampServo = new LazyServo(hardwareMap, "ramp");
+
+        colorSensor = hardwareMap.get(RevColorSensorV3.class, "color");
     }
     private void set(double power) {
         intakeMotor.setPower(power);
     }
-    private void intake() {
-        active = true;
-        set(intakePower);
-    }
-    private void stop() {
-        active = false;
-        set(disabledPower);
-    }
-    private void reverse() {
-        active = true;
-        set(reversePower);
-    }
+    private void intake() {intakeState = IntakeState.INTAKE;set(intakePower);}
+    private void stop() {intakeState = IntakeState.STOPPED;}
+    private void reverse() {intakeState = IntakeState.REVERSE;}
     private void raiseRamp() {
         rampServo.setPosition(rampRaised);
     }
@@ -72,19 +75,57 @@ public class Intake {
      */
 
     public Command periodic() {
-        return infinite(() -> {
-            loopCounter++;
-            if (loopCounter % 25 == 0 && active) { // only check every 25 loops to avoid high looptimes
-                this.intake();
-            }
-        })
-        .requiring(intakeMotor)
-        .setInterruptedBehavior(InterruptedBehavior.SUSPEND);
-    }
+    return infinite(() -> {
+        loopCounter++;
+        if (loopCounter % 20 == 0 && intakeState == IntakeState.INTAKE) { // check possession every 20 loops while intake is running
+            checkPosssion();
+        }
 
-    public boolean isActive() {
-        return active;
+        switch(intakeState) {
+            case INTAKE:
+                set(intakePower);
+                break;
+            case REVERSE:
+                set(reversePower);
+                break;
+            case STOPPED:
+                set(disabledPower);
+                break;
+            default:
+                set(disabledPower);
+                break;
+        }
+    })
+    .requiring(intakeMotor)
+    .setInterruptedBehavior(InterruptedBehavior.SUSPEND);
     }
+    public void checkPosssion(){
+        boolean hadPollen = (hsvValues[0] >= 35 && hsvValues[0] <= 85); // check if had pollen last loop too or currently intaking
+
+        Color.colorToHSV(colorSensor.getNormalizedColors().toColor(), hsvValues);
+
+        float hue = hsvValues[0];
+        float saturation = hsvValues[1];
+        float value = hsvValues[2];
+
+        colorString = "NONE";
+
+        if (saturation < 0.35 || value < 0.05) return;
+
+        if (hue < 25 || hue > 335) {
+            colorString = "Red";
+            intakeState = IntakeState.REVERSE; // reverse if has red nectar
+        }
+        else if (hue >= 190 && hue <= 265) {
+            colorString = "Blue";
+            intakeState = IntakeState.REVERSE; // reverse if has blue nectar
+        }
+        else if (hue >= 35 && hue <= 85 && hadPollen) {
+            colorString = "YELLOW";
+            intakeState = IntakeState.STOPPED; // stop if already has 4 pollen
+        }
+    }
+    public String getState() { return intakeState.toString(); }
 
     public Command intakeCommand() {
         return instant(this::intake).requiring(intakeMotor);
