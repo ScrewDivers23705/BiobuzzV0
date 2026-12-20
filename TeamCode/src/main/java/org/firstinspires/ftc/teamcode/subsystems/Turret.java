@@ -16,11 +16,11 @@ public class Turret {
     private final LazyServo rightServo;
     private final double halfServoRangeDegrees = (350 * 1.25) / 2; // how far the servos themselves can go in each direction
 
-    public static double minAngleDegrees = -210; // minimum angle the turret can rotate to according to physical constraints of the robot
-    public static double maxAngleDegrees = 210; // maximum angle the turret can rotate to according to physical constraints of the robot
+    public static double minAngleDegrees = -260; // minimum angle the turret can rotate to according to physical constraints of the robot
+    public static double maxAngleDegrees = 130; // maximum angle the turret can rotate to according to physical constraints of the robot
     public static double leftOffsetDegrees = 0; // offset for the left servo to account for mechanical differences
     public static double rightOffsetDegrees = 0; // offset for the right servo to account for mechanical differences
-
+    public static double centerPosition = 0.667; // offset for the center position of the turret to account for mechanical differences
     private double targetAngleDegrees = 0; // current target angle for the turret
 
     //================ for turret ready verification ===================
@@ -49,9 +49,7 @@ public class Turret {
     public double getTargetAngleDegrees() {
         return targetAngleDegrees;
     }
-    public double getCurrentAngleDegrees() {
-        return leftServo.getAngle();
-    }
+    public double getCurrentAngleDegrees() { return (leftServo.getPosition() - centerPosition) * (halfServoRangeDegrees * 2); }
     public boolean isReady() {
         return Math.abs(estimatedAngle - getTargetAngleDegrees()) < readyThresholdDeg;
     }
@@ -64,8 +62,11 @@ public class Turret {
     }
     public Command periodic() {
         return infinite(() -> {
-            leftServo.setAngle(targetAngleDegrees + leftOffsetDegrees);
-            rightServo.setAngle(targetAngleDegrees + rightOffsetDegrees);
+            double servoPosition = centerPosition +
+                    targetAngleDegrees / (halfServoRangeDegrees * 2);
+
+            leftServo.setPosition(servoPosition + leftOffsetDegrees);
+            rightServo.setPosition(servoPosition + rightOffsetDegrees);
 
             // Update the estimated angle based on the target angle and the maximum speed of the turret
             long now = System.nanoTime();

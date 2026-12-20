@@ -64,9 +64,10 @@ public class turretTest extends OpMode {
     }
     private double normalizeAngle(double degrees) {
         double angle = degrees % 360.0;
-        if (angle > 180.0) {
+        if (angle > Turret.maxAngleDegrees) {
             angle -= 360.0;
-        } else if (angle <= -180.0) {
+        }
+        else if (angle < Turret.minAngleDegrees) {
             angle += 360.0;
         }
         return angle;
