@@ -82,7 +82,7 @@ public class scorerTest extends OpMode {
             loops = 0; // reset loops for the next calculation
         }
 
-        ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, gamepad1.right_stick_x);
+        //ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, gamepad1.right_stick_x);
 
         scorer.periodic(Alliance.RED);
 

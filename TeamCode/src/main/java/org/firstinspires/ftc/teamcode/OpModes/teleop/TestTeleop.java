@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.teleop;
 
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.OpModes.CommandOpMode;
 
@@ -10,7 +11,7 @@ public class TestTeleop extends CommandOpMode {
     @Override
     public void init() {
         super.init();
-        robot.follower.setPose(robot.endPose); // set the robot's pose to the end pose from autonomous
+        robot.follower.setPose(Pose.zero()); // set the robot's pose to the end pose from autonomous
     }
 
     @Override

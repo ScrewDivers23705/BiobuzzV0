@@ -5,6 +5,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.utils.math.SOTM;
 
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
@@ -23,6 +24,7 @@ public class Scorer {
     private Vector currentHivePosition = RED_AUDIENCE_HIVE_POSITION;
     private double distanceCm = 0.0;
     private double turretDeg = 0.0;
+    public static double aimShiftGain = 0.1;
     private Vector virtualPos = new Vector(0,0);
     // ========================== Commands ==========================
     private Command shoot;
@@ -47,7 +49,15 @@ public class Scorer {
 
         // calculate distance and angle to target hive position from virtual robot position
         double distanceToHive = virtualRobotPosition.distance(currentHivePosition) * 2.54; // convert from inches to centimeters
-        double angleToHive = Math.toDegrees(Math.atan2(currentHivePosition.elements[1] - virtualRobotPosition.elements[1], currentHivePosition.elements[0] - virtualRobotPosition.elements[0]));
+        double relativeX = virtualRobotPosition.elements[0] - currentHivePosition.elements[0];
+
+        // Shift the target opposite the robot's side
+        double targetX = currentHivePosition.elements[0] - relativeX * aimShiftGain;
+
+        double angleToHive = Math.toDegrees(Math.atan2(
+                currentHivePosition.elements[1] - virtualRobotPosition.elements[1],
+                targetX - virtualRobotPosition.elements[0]
+        ));
 
         // calculate turret angle to target hive position based on robot heading and angle to hive
         double robotHeading = Math.toDegrees(pose.heading());
@@ -70,9 +80,10 @@ public class Scorer {
      */
     private double normalizeAngle(double degrees) {
         double angle = degrees % 360.0;
-        if (angle > 180.0) {
+        if (angle > Turret.maxAngleDegrees) {
             angle -= 360.0;
-        } else if (angle <= -180.0) {
+        }
+        else if (angle < Turret.minAngleDegrees) {
             angle += 360.0;
         }
         return angle;
