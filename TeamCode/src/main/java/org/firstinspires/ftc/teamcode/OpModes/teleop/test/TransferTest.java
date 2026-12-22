@@ -22,6 +22,7 @@ public class TransferTest extends OpMode {
     public void start(){
         transfer.disableTransferCommand().schedule();
         intake.stopCommand().schedule();
+        intake.periodic().schedule();
         shooter.spinDownCommand().schedule();
         shooter.periodic().schedule();
     }

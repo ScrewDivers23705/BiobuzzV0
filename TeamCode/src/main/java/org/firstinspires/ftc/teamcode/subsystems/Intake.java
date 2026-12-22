@@ -109,6 +109,7 @@ public class Intake {
         float value = hsvValues[2];
 
         colorString = "NONE";
+        intakeState = IntakeState.INTAKE; // default to intake if no color detected
 
         if (saturation < 0.35 || value < 0.05) return;
 
@@ -134,10 +135,10 @@ public class Intake {
         return parallel(instant(this::intake).requiring(intakeMotor), instant(this::lowerRamp).requiring(rampServo));
     }
     public Command reverseCommand() {
-        return instant(this::reverse).requiring(intakeMotor);
+        return instant(this::reverse);
     }
     public Command stopCommand() {
-        return instant(this::stop).requiring(intakeMotor);
+        return instant(this::stop);
     }
     public Command raiseRampCommand() {
         return instant(this::raiseRamp).requiring(rampServo);
@@ -149,7 +150,7 @@ public class Intake {
     public double getCurrent() {
         return intakeMotor.getCurrent(CurrentUnit.AMPS);
     }
-    public Command feedCommand() { // feed command for the shooteing sequence
+    public Command feedCommand() { // feed command for the shooting sequence
         return instant(
                  this::intake)
                 .then(waitMs(2000))

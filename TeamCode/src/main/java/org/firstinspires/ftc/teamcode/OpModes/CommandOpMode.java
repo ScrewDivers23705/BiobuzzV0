@@ -38,12 +38,12 @@ public abstract class CommandOpMode extends OpMode {
                 FateFtcTelemetry.INSTANCE
         );
 
-        logger.setIntakeLogging(true);
-        logger.setTransferLogging(true);
-        logger.setShooterLogging(true);
-        logger.setTurretLogging(true);
-        logger.setScorerLogging(true);
-        logger.setFollowerLogging(true);
+        logger.setIntakeLogging(false);
+        logger.setTransferLogging(false);
+        logger.setShooterLogging(false);
+        logger.setTurretLogging(false);
+        logger.setScorerLogging(false);
+        logger.setFollowerLogging(false);
     }
 
     @Override

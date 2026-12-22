@@ -58,7 +58,11 @@ public class Shooter {
             currentRPM = flywheel.getVelocityRPM();
 
             if (active && targetRPM > 0) {
-                flywheel.setPowerCompensated(calculateFlywheelPower(), currentVoltage, 12.0); // TODO change the nominal voltage to whatever it was tuned at.
+                if (Math.abs(targetRPM - currentRPM) > 100 )
+                    flywheel.setPower((targetRPM - currentRPM) > 0 ? 1 : 0); // bang bang
+                else
+                    flywheel.setPowerCompensated(calculateFlywheelPower(), currentVoltage, 12.0); // TODO change the nominal voltage to whatever it was tuned at.
+
                 hood.setPosition(targetHoodPosition);
             }
             else {
