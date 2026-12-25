@@ -42,17 +42,28 @@ public class LookUpCalibration extends CommandOpMode {
 
             // commands to intake/outtake
             if (gamepad1.leftBumperWasPressed()) {
-                robot.intake.intakeCommand().schedule();
-                robot.transfer.transferCommand().schedule();
+                if (robot.intake.getState().equals("INTAKE")) {
+                    robot.intake.stopCommand().schedule();
+                    robot.transfer.disableTransferCommand().schedule();
+                }
+                else {
+                    robot.intake.intakeCommand().schedule();
+                    robot.transfer.intakeCommand().schedule();
+                }
             }
-            if (gamepad1.leftBumperWasReleased()) {
-                robot.intake.stopCommand().schedule();
-                robot.transfer.disableTransferCommand().schedule();
+            if (gamepad1.leftTriggerWasPressed()) {
+                if (robot.intake.getState().equals("REVERSE")) {
+                    robot.intake.stopCommand().schedule();
+                    robot.transfer.disableTransferCommand().schedule();
+                }
+                else {
+                    robot.intake.reverseCommand().schedule();
+                    robot.transfer.reverseTransferCommand().schedule();
+                }
             }
 
             // commands to shoot
             if (gamepad1.rightTriggerWasPressed()) { robot.scorer.shootCommand().schedule(); }
-            if (gamepad1.rightTriggerWasReleased()) { robot.scorer.shootCommand().cancel(); }
             if (gamepad1.triangleWasPressed()) { robot.shooter.spinDownCommand().schedule(); }
 
             currentRPM = robot.shooter.getCurrentRPM();

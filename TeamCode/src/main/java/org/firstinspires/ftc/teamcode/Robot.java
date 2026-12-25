@@ -50,12 +50,7 @@ public class Robot {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
         }
 
-        follower = create(hardwareMap)/*.withLogger(log -> {
-            logMap("Follower/State", log.followState());
-            logMap("Follower/Localizer", log.localizer());
-            logMap("Follower/Drivetrain", log.drivetrain());
-            logMap("Follower/Algorithm", log.algorithm());
-        })*/; // create the follower object using the create method from the Constants class
+        follower = create(hardwareMap); // create the follower object using the create method from the Constants class
 
         intake = new Intake(hardwareMap); // create the intake object using the hardwareMap passed in from the opmode
         shooter = new Shooter(hardwareMap); // create the shooter object using the hardwareMap passed in from the opmode
@@ -120,24 +115,6 @@ public class Robot {
     /** method to save the current pose of the robot to the static endPose variable. */
     public void savePose(Pose pose){
         endPose = pose; // save the current pose to the static endPose so it can be used for tele
-    }
-
-    /** utility method to log a map of values to the logger for pedro follower logging */
-    private void logMap(String prefix, Map<String, Object> map) {
-        for (Map.Entry<String, Object> entry : map.entrySet()) {
-            if (entry.getValue() instanceof Double) {
-                Fate.log(prefix + "/" + entry.getKey(), entry.getValue());
-            }
-            else if (entry.getValue() instanceof Integer) {
-                Fate.log(prefix + "/" + entry.getKey(), entry.getValue());
-            }
-            else if (entry.getValue() instanceof Boolean) {
-                Fate.log(prefix + "/" + entry.getKey(), entry.getValue());
-            }
-            else if (entry.getValue() != null){
-                Fate.log(prefix + "/" + entry.getKey(), entry.getValue().toString());
-            }
-        }
     }
 
 }
