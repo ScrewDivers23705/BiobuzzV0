@@ -50,6 +50,7 @@ public class Transfer {
 
     /* Commands */
     public Command transferCommand() { return instant(this::on).requiring(transfer); }
+    public Command intakeCommand() { return instant(this::block).then(waitMs(250).then(transferCommand())).requiring(transfer); }
     public Command disableTransferCommand() { return instant(this::off).requiring(transfer); }
     public Command reverseTransferCommand() { return instant(this::reverse).requiring(transfer); }
     public Command blockerBlockCommand() { return instant(this::block).requiring(blocker); }
@@ -58,7 +59,7 @@ public class Transfer {
     public Command shootCommand() {
         return instant(
             () -> pass())
-            .then(waitMs(200))
+            .then(waitMs(250))
             .then(instant(() -> on()))
             .then(waitMs(2000))
             .then(instant(() -> off()))

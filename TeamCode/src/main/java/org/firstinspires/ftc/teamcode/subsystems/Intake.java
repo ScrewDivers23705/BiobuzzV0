@@ -77,7 +77,7 @@ public class Intake {
     public Command periodic() {
     return infinite(() -> {
         loopCounter++;
-        if (loopCounter % 20 == 0 && intakeState == IntakeState.INTAKE) { // check possession every 20 loops while intake is running
+        if (loopCounter % 20 == 0 && intakeState != IntakeState.STOPPED) { // check possession every 20 loops while intake is running
             checkPosssion();
         }
 
@@ -151,10 +151,11 @@ public class Intake {
         return intakeMotor.getCurrent(CurrentUnit.AMPS);
     }
     public Command feedCommand() { // feed command for the shooting sequence
-        return instant(
-                 this::intake)
+        return instant( () ->
+                 waitMs(250))
+                .then(intakeCommand())
                 .then(waitMs(2000))
                 .then(stopCommand())
-            .setInterruptedBehavior(InterruptedBehavior.END);
+                .setInterruptedBehavior(InterruptedBehavior.END);
     }
 }
