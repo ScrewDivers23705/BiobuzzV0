@@ -111,7 +111,7 @@ public class Intake {
         colorString = "NONE";
         intakeState = IntakeState.INTAKE; // default to intake if no color detected
 
-        if (saturation < 0.35 || value < 0.05) return;
+        if (saturation < 0.35 || value < 0.005) return;
 
         if (hue < 25 || hue > 335) {
             colorString = "Red";

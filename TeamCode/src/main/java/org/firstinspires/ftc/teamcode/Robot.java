@@ -50,12 +50,12 @@ public class Robot {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
         }
 
-        follower = create(hardwareMap).withLogger(log -> {
+        follower = create(hardwareMap)/*.withLogger(log -> {
             logMap("Follower/State", log.followState());
             logMap("Follower/Localizer", log.localizer());
             logMap("Follower/Drivetrain", log.drivetrain());
             logMap("Follower/Algorithm", log.algorithm());
-        }); // create the follower object using the create method from the Constants class
+        })*/; // create the follower object using the create method from the Constants class
 
         intake = new Intake(hardwareMap); // create the intake object using the hardwareMap passed in from the opmode
         shooter = new Shooter(hardwareMap); // create the shooter object using the hardwareMap passed in from the opmode

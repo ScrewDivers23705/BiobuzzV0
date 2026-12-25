@@ -23,7 +23,7 @@ public class Transfer {
     public static double transferPower = 1.0; // power for transfer
     public static double disabledPower = 0.0; // power for disabled transfer
     public static double reversePower = -1.0; // power for reverse transfer
-    public static double blockerBlock = 0.58; // position for blocker when blocking
+    public static double blockerBlock = 0.7; // position for blocker when blocking
     public static double blockerPass = 0.0; // position for blocker when letting balls pass
 
     public Transfer(HardwareMap hardwareMap) {

@@ -64,6 +64,10 @@ public class TransferTest extends OpMode {
         telemetry.addData("intake current ", intake.getCurrent());
         telemetry.addData("shooter current", shooter.getCurrent());
         telemetry.addData("shooter rpm", shooter.getCurrentRPM());
+        telemetry.addData("intake hue", intake.hsvValues[0]);
+        telemetry.addData("intake satu", intake.hsvValues[1]);
+        telemetry.addData("intake val", intake.hsvValues[2]);
+        telemetry.addData("intake distance", intake.colorString);
 
         Scheduler.execute();
         telemetry.update();

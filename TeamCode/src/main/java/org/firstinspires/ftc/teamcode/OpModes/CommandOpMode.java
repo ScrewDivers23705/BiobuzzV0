@@ -43,6 +43,7 @@ public abstract class CommandOpMode extends OpMode {
         logger.setShooterLogging(false);
         logger.setTurretLogging(false);
         logger.setScorerLogging(false);
+
         logger.setFollowerLogging(false);
     }
 
