@@ -1,15 +1,12 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import android.graphics.Color;
-import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
-import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utils.LazyMotor;
 import org.firstinspires.ftc.teamcode.utils.LazyServo;
@@ -17,6 +14,8 @@ import org.firstinspires.ftc.teamcode.utils.LazyServo;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 enum IntakeState {
     INTAKE,
     REVERSE,
@@ -45,7 +44,6 @@ public class Intake {
     public String colorString = "Unknown";
 
     private IntakeState intakeState = IntakeState.STOPPED; // current state of the intake
-    /** Sensor variables */
 
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = new LazyMotor(hardwareMap, "intake");
@@ -59,7 +57,7 @@ public class Intake {
     private void set(double power) {
         intakeMotor.setPower(power);
     }
-    private void intake() {intakeState = IntakeState.INTAKE;set(intakePower);}
+    private void intake() {intakeState = IntakeState.INTAKE;}
     private void stop() {intakeState = IntakeState.STOPPED;}
     private void reverse() {intakeState = IntakeState.REVERSE;}
     private void raiseRamp() {
@@ -129,10 +127,10 @@ public class Intake {
     public String getState() { return intakeState.toString(); }
 
     public Command intakeCommand() {
-        return instant(this::intake).requiring(intakeMotor);
+        return instant(this::intake);
     }
     public Command intakeFlowerCommand() {
-        return parallel(instant(this::intake).requiring(intakeMotor), instant(this::lowerRamp).requiring(rampServo));
+        return parallel(instant(this::intake), instant(this::lowerRamp).requiring(rampServo));
     }
     public Command reverseCommand() {
         return instant(this::reverse);
@@ -151,11 +149,11 @@ public class Intake {
         return intakeMotor.getCurrent(CurrentUnit.AMPS);
     }
     public Command feedCommand() { // feed command for the shooting sequence
-        return instant( () ->
-                 waitMs(250))
-                .then(intakeCommand())
-                .then(waitMs(2000))
-                .then(stopCommand())
+        return sequential(
+                 waitMs(250),
+                intakeCommand(),
+                waitMs(2000),
+                stopCommand())
                 .setInterruptedBehavior(InterruptedBehavior.END);
     }
 }

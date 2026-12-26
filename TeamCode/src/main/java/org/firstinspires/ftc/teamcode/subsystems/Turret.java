@@ -56,6 +56,10 @@ public class Turret {
     public double getEstimatedAngle() {
         return estimatedAngle;
     }
+    public void increaseOffset(double delta) {
+        leftOffsetDegrees += delta;
+        rightOffsetDegrees += delta;
+    }
     // ================ Commands ===================
     public Command setTargetAngleDegreesCommand(double targetAngleDegrees) {
         return instant(() -> setTargetAngleDegrees(targetAngleDegrees));
@@ -63,10 +67,10 @@ public class Turret {
     public Command periodic() {
         return infinite(() -> {
             double servoPosition = centerPosition +
-                    targetAngleDegrees / (halfServoRangeDegrees * 2);
+                    (targetAngleDegrees + leftOffsetDegrees) / (halfServoRangeDegrees * 2);
 
-            leftServo.setPosition(servoPosition + leftOffsetDegrees);
-            rightServo.setPosition(servoPosition + rightOffsetDegrees);
+            leftServo.setPosition(servoPosition);
+            rightServo.setPosition(servoPosition);
 
             // Update the estimated angle based on the target angle and the maximum speed of the turret
             long now = System.nanoTime();

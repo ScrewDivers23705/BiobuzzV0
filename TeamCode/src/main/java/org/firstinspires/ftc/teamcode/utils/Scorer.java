@@ -8,9 +8,8 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.utils.math.SOTM;
 
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
-import static com.pedropathing.ivy.groups.Groups.loop;
-import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
 
 @Config
 public class Scorer {
@@ -100,9 +99,14 @@ public class Scorer {
             shoot = sequential(
                 robot.shooter.spinUpCommand(), //start running flywheel
                 sequential(
-                    waitUntil(this::ready), // wait until finished spinning up and turret is ready
-                    robot.intake.feedCommand(), // feed the balls into the transfer
-                    robot.transfer.shootCommand() // run the transfer to shoot the balls
+                    waitUntil(this::ready).raceWith(waitMs(4000)), // give 4 seconds for scorer to get ready
+
+                    conditional(this::ready, // if is actually ready and not just 4 seconds have passed
+                    parallel(
+                        robot.intake.feedCommand(), // feed the balls into the transfer
+                        robot.transfer.shootCommand()), // run the transfer to shoot the balls
+                    instant(() -> {})
+                    )
                 )
             ).setPriority(1);
         }
