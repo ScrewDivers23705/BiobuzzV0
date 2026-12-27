@@ -7,6 +7,10 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 @TeleOp(name = "Transfer Test", group = "test")
 public class TransferTest extends OpMode {
     Transfer transfer;
@@ -59,6 +63,20 @@ public class TransferTest extends OpMode {
         if (gamepad1.rightBumperWasPressed()) {
             transfer.blockerBlockCommand().schedule();
         }
+        if (gamepad1.dpadUpWasPressed()) { intake.raiseRampCommand().schedule(); }
+        if (gamepad1.dpadDownWasPressed()) { intake.lowerRampCommand().schedule(); }
+
+        if (gamepad1.touchpadWasPressed()) {
+            sequential(
+                    shooter.spinUpCommand(),
+                    waitMs(2000),
+                    parallel(
+                        intake.feedCommand(),
+                        transfer.shootCommand()
+                    )
+            ).schedule();
+        }
+
 
         telemetry.addData("transfer current ", transfer.getPower());
         telemetry.addData("intake current ", intake.getCurrent());
@@ -73,3 +91,4 @@ public class TransferTest extends OpMode {
         telemetry.update();
     }
 }
+

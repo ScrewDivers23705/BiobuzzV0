@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import com.pedropathing.math.Pose;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Robot;
 import gay.zharel.fateweaver.telemetry.Fate;
 
@@ -55,6 +59,8 @@ public class RobotLogger {
         Fate.log("Follower/Pose/x", robot.follower.pose().x());
         Fate.log("Follower/Pose/y", robot.follower.pose().y());
         Fate.log("Follower/Pose/heading", robot.follower.pose().heading());
+        Fate.log("Follower/Pose/robot", new Pose(robot.follower.pose().x() * 0.0254,robot.follower.pose().y() * 0.0254, robot.follower.pose().heading()));
+
     }
     private void updateCurrent() {
         Fate.log("Current/Voltage", robot.voltage);

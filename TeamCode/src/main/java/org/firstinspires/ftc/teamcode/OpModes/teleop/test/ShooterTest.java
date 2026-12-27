@@ -11,7 +11,6 @@ import gay.zharel.fateweaver.flight.FateFtcTelemetry;
 import gay.zharel.fateweaver.telemetry.Fate;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-@Disabled
 @Config
 @TeleOp(name = "Shooter Test", group = "test")
 public class ShooterTest extends OpMode {

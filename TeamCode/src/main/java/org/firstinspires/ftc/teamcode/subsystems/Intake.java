@@ -75,7 +75,7 @@ public class Intake {
     public Command periodic() {
     return infinite(() -> {
         loopCounter++;
-        if (loopCounter % 20 == 0 && intakeState != IntakeState.STOPPED) { // check possession every 20 loops while intake is running
+        if (loopCounter % 15 == 0 && intakeState != IntakeState.STOPPED) { // check possession every 20 loops while intake is running
             checkPosssion();
         }
 
@@ -107,7 +107,6 @@ public class Intake {
         float value = hsvValues[2];
 
         colorString = "NONE";
-        intakeState = IntakeState.INTAKE; // default to intake if no color detected
 
         if (saturation < 0.35 || value < 0.005) return;
 

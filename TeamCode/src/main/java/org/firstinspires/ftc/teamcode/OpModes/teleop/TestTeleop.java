@@ -41,6 +41,8 @@ public class TestTeleop extends CommandOpMode {
                     robot.intake.reverseCommand().schedule();
                     robot.transfer.reverseTransferCommand().schedule();
                 }
+            if (gamepad1.dpadUpWasPressed()) { robot.intake.raiseRampCommand().schedule(); }
+            if (gamepad1.dpadDownWasPressed()) { robot.intake.lowerRampCommand().schedule(); }
             }
 
             // commands to shoot

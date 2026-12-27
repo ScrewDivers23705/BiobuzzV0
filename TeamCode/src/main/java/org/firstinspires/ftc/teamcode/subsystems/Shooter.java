@@ -21,7 +21,7 @@ public class Shooter {
     private final LazyServo hood;
     private LookUpTable lookUpTable;
 
-    public static double kP = 0.0008, kV = 0.000175, kS = 0.0445; // TODO tune them according to flywheel
+    public static double kP = 0.0009, kV = 0.000188, kS = 0.0445; // TODO tune them according to flywheel
     public static double tolerance = 30; // RPM tolerance for the flywheel to be considered "ready"
 
     // State variables for the shooter
@@ -87,8 +87,9 @@ public class Shooter {
     private void setupLookUpTable() {
         this.lookUpTable = new LookUpTable(2); // 2 outputs: RPM and hood position
         // Add entries to the lookup table (distance in cm, RPM, hood position)
-        lookUpTable.add(127, 3375, 0.32); // 127cm: 3375 RPM, hood position 0.32 for exmaple
-        lookUpTable.add(190,3840,0.16);
+        lookUpTable.add(125, 3000, 0.26); // 125cm: 3000 RPM, hood position 0.26 for exmaple
+        lookUpTable.add(152, 3100, 0.22);
+        lookUpTable.add(180,3525,0.12);
         //TODO find acutal points for the lookuptable
     }
 

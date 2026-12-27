@@ -24,7 +24,7 @@ public class LookUpCalibration extends CommandOpMode {
         robot.shooter.setManualControl(true);
 
         logger.setCurrentLogging(false);
-        logger.setFollowerLogging(false);
+        logger.setFollowerLogging(true);
         logger.setIntakeLogging(false);
         logger.setShooterLogging(true);
         logger.setTransferLogging(false);
@@ -49,6 +49,7 @@ public class LookUpCalibration extends CommandOpMode {
                 else {
                     robot.intake.intakeCommand().schedule();
                     robot.transfer.intakeCommand().schedule();
+                    robot.transfer.blockerPassCommand().schedule();
                 }
             }
             if (gamepad1.leftTriggerWasPressed()) {
@@ -71,7 +72,8 @@ public class LookUpCalibration extends CommandOpMode {
             telemetry.addData("RPM", RPM);
             telemetry.addData("Current RPM", currentRPM);
             telemetry.addData("Hood Angle", hoodAngle);
-            telemetry.update();
+            telemetry.addData("Pose(x)", robot.follower.pose().x());
+            telemetry.addData("Pose(y)", robot.follower.pose().y());
         });
 
     }
