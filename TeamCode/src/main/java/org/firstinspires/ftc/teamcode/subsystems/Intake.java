@@ -37,8 +37,8 @@ public class Intake {
     public static double intakePower = 1.0; // power for intake
     public static double disabledPower = 0.0; // power for disabled intake
     public static double reversePower = -1.0; // power for reverse intake
-    public static double rampLowered = 0.0; // position for ramp lowered
-    public static double rampRaised = 1.0; // position for ramp raised
+    public static double rampLowered = 0.91; // position for ramp lowered
+    public static double rampRaised = 0.575; // position for ramp raised
     private int loopCounter = 0; // loop counter for periodic checks
     public float[] hsvValues = new float[3];
     public String colorString = "Unknown";
@@ -138,10 +138,10 @@ public class Intake {
         return instant(this::stop);
     }
     public Command raiseRampCommand() {
-        return instant(this::raiseRamp).requiring(rampServo);
+        return instant(this::raiseRamp);
     }
     public Command lowerRampCommand() {
-        return instant(this::lowerRamp).requiring(rampServo);
+        return instant(this::lowerRamp);
     }
 
     public double getCurrent() {

@@ -11,7 +11,7 @@ public class TestTeleop extends CommandOpMode {
     @Override
     public void init() {
         super.init();
-        robot.follower.setPose(Pose.zero()); // set the robot's pose to the end pose from autonomous
+        robot.follower.setPose(new Pose(58,0)); // set the robot's pose to the end pose from autonomous
     }
 
     @Override
@@ -36,14 +36,13 @@ public class TestTeleop extends CommandOpMode {
                 if (robot.intake.getState().equals("REVERSE")) {
                     robot.intake.stopCommand().schedule();
                     robot.transfer.disableTransferCommand().schedule();
-                }
-                else {
+                } else {
                     robot.intake.reverseCommand().schedule();
                     robot.transfer.reverseTransferCommand().schedule();
                 }
+            }
             if (gamepad1.dpadUpWasPressed()) { robot.intake.raiseRampCommand().schedule(); }
             if (gamepad1.dpadDownWasPressed()) { robot.intake.lowerRampCommand().schedule(); }
-            }
 
             // commands to shoot
             if (gamepad1.rightTriggerWasPressed()) { robot.scorer.shootCommand().schedule(); }
