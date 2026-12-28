@@ -16,7 +16,7 @@ public class Turret {
     private final LazyServo rightServo;
     private final double halfServoRangeDegrees = (350 * 1.25) / 2; // how far the servos themselves can go in each direction
 
-    public static double minAngleDegrees = -260; // minimum angle the turret can rotate to according to physical constraints of the robot
+    public static double minAngleDegrees = -220; // minimum angle the turret can rotate to according to physical constraints of the robot
     public static double maxAngleDegrees = 130; // maximum angle the turret can rotate to according to physical constraints of the robot
     public static double leftOffsetDegrees = 0; // offset for the left servo to account for mechanical differences
     public static double rightOffsetDegrees = 0; // offset for the right servo to account for mechanical differences

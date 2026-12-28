@@ -20,7 +20,7 @@ public class LookUpCalibration extends CommandOpMode {
     @Override
     public void init() {
         super.init();
-        robot.follower.setPose(Pose.zero()); // set the robot's pose to the end pose from autonomous
+        robot.follower.setPose(new Pose(70,35,0)); // set the robot's pose to the end pose from autonomous
         robot.shooter.setManualControl(true);
 
         logger.setCurrentLogging(false);
@@ -74,6 +74,7 @@ public class LookUpCalibration extends CommandOpMode {
             telemetry.addData("Hood Angle", hoodAngle);
             telemetry.addData("Pose(x)", robot.follower.pose().x());
             telemetry.addData("Pose(y)", robot.follower.pose().y());
+            telemetry.addData("Turret angle", robot.scorer.getTurretAngleDeg());
         });
 
     }

@@ -37,8 +37,8 @@ public class Intake {
     public static double intakePower = 1.0; // power for intake
     public static double disabledPower = 0.0; // power for disabled intake
     public static double reversePower = -1.0; // power for reverse intake
-    public static double rampLowered = 0.91; // position for ramp lowered
-    public static double rampRaised = 0.575; // position for ramp raised
+    public static double rampLowered = 0.895; // position for ramp lowered
+    public static double rampRaised = 0.55; // position for ramp raised
     private int loopCounter = 0; // loop counter for periodic checks
     public float[] hsvValues = new float[3];
     public String colorString = "Unknown";
@@ -150,8 +150,10 @@ public class Intake {
     public Command feedCommand() { // feed command for the shooting sequence
         return sequential(
                  waitMs(250),
+                instant(() -> intakePower = 0.8),
                 intakeCommand(),
-                waitMs(2000),
+                waitMs(2000), //2800 052
+                instant(() -> intakePower = 1.0),
                 stopCommand())
                 .setInterruptedBehavior(InterruptedBehavior.END);
     }

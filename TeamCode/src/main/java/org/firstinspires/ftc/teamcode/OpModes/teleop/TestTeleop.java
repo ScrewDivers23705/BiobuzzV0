@@ -11,7 +11,7 @@ public class TestTeleop extends CommandOpMode {
     @Override
     public void init() {
         super.init();
-        robot.follower.setPose(new Pose(58,0)); // set the robot's pose to the end pose from autonomous
+        robot.follower.setPose(new Pose(8,8)); // set the robot's pose to the end pose from autonomous
     }
 
     @Override
@@ -19,7 +19,9 @@ public class TestTeleop extends CommandOpMode {
         commandLoop(() -> {
 
             // manual drive using pedro
-            ManualDrive.driveOrHold(robot.follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // manually drive the robot using pedro
+            //ManualDrive.driveOrHold(robot.follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // manually drive the robot using pedro
+
+            robot.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
 
             // commands to intake/outtake
             if (gamepad1.leftBumperWasPressed()) {
@@ -47,6 +49,11 @@ public class TestTeleop extends CommandOpMode {
             // commands to shoot
             if (gamepad1.rightTriggerWasPressed()) { robot.scorer.shootCommand().schedule(); }
             if (gamepad1.triangleWasPressed()) { robot.shooter.spinDownCommand().schedule(); }
+            telemetry.addData("Shooter RPM", robot.shooter.getCurrentRPM());
+            telemetry.addData("Shooter Hood Position", robot.shooter.getCurrentHoodPosition());
+            telemetry.addData("Shooter Target RPM", robot.shooter.getTargetRPM());
+            if (robot.shooter.getCurrentRPM() - robot.shooter.getTargetRPM() < 50)
+                gamepad1.rumble(100);
         });
     }
 }
