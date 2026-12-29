@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.OpModes.CommandOpMode;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
@@ -34,18 +35,19 @@ public class Solo2Tips extends CommandOpMode {
     }
 
     @Override
-    public void loop(){
-    commandLoop(() -> {
+    public void loop() {
+        commandLoop(() -> {
 
-    });
-}
+        });
+    }
+
     public Command autoRoutine() {
         return sequential(
                 robot.scorer.shootCommand(),
                 parallel(
-                    follow(robot.follower, robotPaths.garden()),
-                    robot.intake.intakeCommand(),
-                    robot.transfer.intakeCommand()),
+                        follow(robot.follower, robotPaths.garden().with(Constants.foresightConfig.maxPathSpeed.at(0.3))),
+                        robot.intake.intakeCommand(),
+                        robot.transfer.intakeCommand()),
                 waitMs(1000),
                 robot.intake.stopCommand(),
                 robot.transfer.disableTransferCommand(),
@@ -57,7 +59,7 @@ public class Solo2Tips extends CommandOpMode {
                 robot.intake.intakeCommand(),
                 robot.transfer.intakeCommand(),
                 follow(robot.follower, robotPaths.flower()),
-                waitMs(1000),
+                waitMs(3500),
                 robot.intake.lowerRampCommand(),
                 robot.transfer.disableTransferCommand(),
                 robot.intake.stopCommand(),
@@ -66,41 +68,43 @@ public class Solo2Tips extends CommandOpMode {
                 follow(robot.follower, robotPaths.park())
         );
     }
+
     static class paths {
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
+
         private final Pose start = poseFactory.of(37.2594, 8.1719, 180);
-        private final Pose garden = poseFactory.of(8.2, 8.2, 180);
-        private final Pose pushStart = poseFactory.of(8.2, 8.2, 180);
-        private final Pose push = poseFactory.of(9.1618, 87.6071, 90);
-        private final Pose pushControl1 = poseFactory.of(30.0521, 48.105, 0);
-        private final Pose shoot = poseFactory.of(54.5567, 123.9565, 38.6855);
-        private final Pose flowerStart = poseFactory.of(54.5567, 123.9565, 90);
-        private final Pose flower = poseFactory.of(47.033, 129.5578, 90);
-        private final Pose flowerControl1 = poseFactory.of(27.6022, 73.88, 0);
-        private final Pose leave = poseFactory.of(47.5427, 121, 92.317);
-        private final Pose parkStart = poseFactory.of(47.5427, 116.9611, 90);
-        private final Pose park = poseFactory.of(13.1555, 118.0811, 0);
+        private final Pose garden = poseFactory.of(9.5, 8.2, 180);
+        private final Pose push = poseFactory.of(9.1618, 87.6071, 270);
+        private final Pose pushControl1 = poseFactory.of(21.9713, 48.6208, 0);
+        private final Pose shoot = poseFactory.of(47.3356, 121.7214, 90);
+        private final Pose flower = poseFactory.of(47.033, 125.5578, 90);
+        private final Pose leave = poseFactory.of(47.1988, 121.9471, 91.2481);
+        private final Pose flower_2Start = poseFactory.of(47.1988, 121.9471, 38.6855);
+        private final Pose flower_2 = poseFactory.of(10.5755, 118.3497, 90);
+
         public Path garden() {
             return Paths.line(start, garden).linear(start, garden);
         }
 
         public Path push() {
-            return Paths.curve(pushStart, pushControl1, push).linear(pushStart, push);
+            return Paths.curve(garden, pushControl1, push).constant(push);
         }
+
         public Path shoot() {
-            return Paths.line(push, shoot).tangent();
+            return Paths.line(push, shoot).constant(shoot);
         }
 
         public Path flower() {
-            return Paths.curve(flowerStart, flowerControl1, flower).linear(flowerStart, flower);
+            return Paths.line(shoot, flower).constant(flower);
         }
+
         public Path leave() {
             return Paths.line(flower, leave).reverseTangent();
         }
 
         public Path park() {
-            return Paths.line(parkStart, park).linear(parkStart, park);
+            return Paths.line(leave, flower_2).linear(leave, flower_2);
         }
     }
 }

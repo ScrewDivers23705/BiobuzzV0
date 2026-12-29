@@ -95,9 +95,7 @@ public class Scorer {
     }
 
     private boolean ready() {
-        return aimReachable
-                && robot.shooter.isReady()
-                && robot.turret.isReady();
+        return robot.shooter.isReady() && robot.turret.isReady();
     }    /** creates a command that runs the whole shotting logic
      * @return a command that runs the shooting logic
      */
@@ -106,7 +104,7 @@ public class Scorer {
             shoot = sequential(
                 robot.shooter.spinUpCommand(), //start running flywheel
                 sequential(
-                    waitUntil(this::ready).raceWith(waitMs(4000)),
+                    waitUntil(this::ready),
 
                     conditional(this::ready, // if is actually ready and not just 4 seconds have passed
                     parallel(

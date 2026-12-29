@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.OpModes.CommandOpMode;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
@@ -36,19 +37,26 @@ public class solo1Tip extends CommandOpMode {
     @Override
     public void loop(){
         commandLoop(() -> {
+            telemetry.addData("Cur RPM", robot.shooter.getCurrentRPM());
+            telemetry.addData("Target RPM", robot.shooter.getTargetRPM());
+            telemetry.addData("X", robot.follower.pose().x());
+            telemetry.addData("Y", robot.follower.pose().y());
 
         });
     }
     public Command autoRoutine() {
         return sequential(
                 robot.scorer.shootCommand(),
+                waitMs(5000),
                 parallel(
-                        follow(robot.follower, robotPaths.garden()),
+                        follow(robot.follower, robotPaths.garden().with(Constants.foresightConfig.maxPathSpeed.at(0.3))),
                         robot.intake.intakeCommand(),
                         robot.transfer.intakeCommand()),
                 waitMs(2000),
                 robot.intake.stopCommand(),
                 robot.transfer.disableTransferCommand(),
+                follow(robot.follower, robotPaths.garden().with(Constants.foresightConfig.maxPathSpeed.at(0.5))),
+                robot.scorer.shootCommand(),
                 follow(robot.follower, robotPaths.push())
         );
     }
@@ -56,11 +64,10 @@ public class solo1Tip extends CommandOpMode {
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
         private final Pose start = poseFactory.of(37.2594, 8.1719, 180);
-        private final Pose garden = poseFactory.of(8.2, 8.2, 180);
+        private final Pose garden = poseFactory.of(9.5, 8.2, 180);
         private final Pose pushStart = poseFactory.of(8.2, 8.2, 180);
-        private final Pose push = poseFactory.of(9.1618, 100.6071, 90);
-        private final Pose pushControl1 = poseFactory.of(30.0521, 48.105, 0);
-        private final Pose shoot = poseFactory.of(54.5567, 123.9565, 38.6855);
+        private final Pose push = poseFactory.of(9.1618, 105.6071, 90);
+        private final Pose pushControl1 = poseFactory.of(21.9713, 48.6208, 0);        private final Pose shoot = poseFactory.of(54.5567, 123.9565, 38.6855);
         private final Pose flowerStart = poseFactory.of(54.5567, 123.9565, 90);
         private final Pose flower = poseFactory.of(47.033, 129.5578, 90);
         private final Pose flowerControl1 = poseFactory.of(27.6022, 73.88, 0);
@@ -72,8 +79,9 @@ public class solo1Tip extends CommandOpMode {
         }
 
         public Path push() {
-            return Paths.curve(pushStart, pushControl1, push).linear(pushStart, push);
+            return Paths.curve(start, pushControl1, push).constant(270);
         }
+        public Path backToStart() {return Paths.line(garden,start).linear(garden,start); }
         public Path shoot() {
             return Paths.line(push, shoot).tangent();
         }

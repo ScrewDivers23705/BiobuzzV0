@@ -68,6 +68,9 @@ public class MainTeleop extends CommandOpMode {
             if (gamepad2.dpadUpWasPressed()) { robot.intake.raiseRampCommand().schedule(); }
             if (gamepad2.dpadDownWasPressed()) { robot.intake.lowerRampCommand().schedule(); }
 
+            if (gamepad1.leftTriggerWasPressed())
+                robot.turret.periodic().cancel();
+
             // commands to relocalize
             {
                 if (gamepad1.dpadRightWasPressed()) {robot.follower.setPose(new Pose(9.1,7.5,0));} // Red garden
