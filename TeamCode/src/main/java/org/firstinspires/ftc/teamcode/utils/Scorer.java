@@ -25,6 +25,8 @@ public class Scorer {
     private double turretDeg = 0.0;
     public static double aimShiftGain = 0.1;
     private Vector virtualPos = new Vector(0,0);
+    private boolean aimReachable = false;
+
     // ========================== Commands ==========================
     private Command shoot;
     public Scorer(Robot robot) {
@@ -62,16 +64,20 @@ public class Scorer {
         double robotHeading = Math.toDegrees(pose.heading());
         double turretAngle = angleToHive - robotHeading;
 
-        double normalizedTurretAngle = normalizeAngle(turretAngle);
+        double target = findReachableAngle(turretAngle);
+
+        aimReachable = !Double.isNaN(target);
+
+        if (aimReachable) {
+            robot.turret.setTargetAngleDegrees(target);
+        }
 
         robot.shooter.setDistance(distanceToHive);
-        robot.turret.setTargetAngleDegrees(normalizedTurretAngle);
 
-        // update class variables for telemetry
+// Telemetry
         distanceCm = distanceToHive;
-        turretDeg = normalizedTurretAngle;
-        virtualPos = virtualRobotPosition;
-    }
+        turretDeg = aimReachable ? target : Double.NaN;
+        virtualPos = virtualRobotPosition;    }
 
     /** Normalizes an anglee in degrees in the range [-180, 180].
      * @param degrees the angle in degrees to normalize
@@ -89,9 +95,10 @@ public class Scorer {
     }
 
     private boolean ready() {
-        return robot.shooter.isReady() && robot.turret.isReady();
-    }
-    /** creates a command that runs the whole shotting logic
+        return aimReachable
+                && robot.shooter.isReady()
+                && robot.turret.isReady();
+    }    /** creates a command that runs the whole shotting logic
      * @return a command that runs the shooting logic
      */
     public Command shootCommand() {
@@ -112,7 +119,24 @@ public class Scorer {
         }
         return shoot;
     }
+    private double findReachableAngle(double degrees) {
+        double angle = Math.IEEEremainder(degrees, 360.0);
 
+        double[] options = {
+                angle,
+                angle - 360,
+                angle + 360
+        };
+
+        for (double option : options) {
+            if (option >= Turret.minAngleDegrees
+                    && option <= Turret.maxAngleDegrees) {
+                return option;
+            }
+        }
+
+        return Double.NaN;
+    }
     public boolean isReady() {
         return ready();
     }
