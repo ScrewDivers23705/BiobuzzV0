@@ -106,7 +106,7 @@ public class Scorer {
             shoot = sequential(
                 robot.shooter.spinUpCommand(), //start running flywheel
                 sequential(
-                    waitUntil(this::ready),
+                    waitUntil(this::ready).raceWith(waitMs(4000)),
 
                     conditional(this::ready, // if is actually ready and not just 4 seconds have passed
                     parallel(

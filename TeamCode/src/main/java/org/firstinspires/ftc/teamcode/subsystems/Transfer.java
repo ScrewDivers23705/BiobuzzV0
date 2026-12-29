@@ -59,7 +59,6 @@ public class Transfer {
     public Command shootCommand() {
         return instant(
             () -> pass())
-            .then(waitMs(250))
             .then(instant(() -> on()))
             .then(waitMs(2000))
             .then(instant(() -> off()))

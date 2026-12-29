@@ -49,6 +49,14 @@ public class TestTeleop extends CommandOpMode {
             // commands to shoot
             if (gamepad1.rightTriggerWasPressed()) { robot.scorer.shootCommand().schedule(); }
             if (gamepad1.triangleWasPressed()) { robot.shooter.spinDownCommand().schedule(); }
+            if  (gamepad1.leftTriggerWasPressed()) {
+                if (robot.follower.pose().y() < 70.5)
+                    robot.follower.setPose(new Pose(58, 8, 0));
+                else
+                    robot.follower.setPose(new Pose(58, 136, 0));
+                robot.scorer.shootCommand().schedule();
+            }
+
             telemetry.addData("Shooter RPM", robot.shooter.getCurrentRPM());
             telemetry.addData("Shooter Hood Position", robot.shooter.getCurrentHoodPosition());
             telemetry.addData("Shooter Target RPM", robot.shooter.getTargetRPM());

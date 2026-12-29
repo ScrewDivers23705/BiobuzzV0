@@ -149,7 +149,6 @@ public class Intake {
     }
     public Command feedCommand() { // feed command for the shooting sequence
         return sequential(
-                 waitMs(250),
                 instant(() -> intakePower = 0.8),
                 intakeCommand(),
                 waitMs(2000), //2800 052
