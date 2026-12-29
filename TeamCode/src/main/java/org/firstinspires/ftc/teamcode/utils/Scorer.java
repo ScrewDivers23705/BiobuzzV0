@@ -16,8 +16,8 @@ public class Scorer {
     private final Robot robot;
 
     // ========================== Hive Constants ==========================
-    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(60,56);
-    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(61, 86);
+    private final static Vector RED_AUDIENCE_HIVE_POSITION = new Vector(58,56);
+    private final static Vector RED_OPPOSITE_HIVE_POSITION = new Vector(58, 86);
     private final static Vector BLUE_AUDIENCE_HIVE_POSITION = new Vector(83, 56);
     private final static Vector BLUE_OPPOSITE_HIVE_POSITION = new Vector(83, 86);
     private Vector currentHivePosition = RED_AUDIENCE_HIVE_POSITION;
