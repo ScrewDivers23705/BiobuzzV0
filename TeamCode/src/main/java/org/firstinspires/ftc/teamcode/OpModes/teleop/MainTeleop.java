@@ -28,6 +28,7 @@ public class MainTeleop extends CommandOpMode {
 
             // commands to intake/outtake
             {
+                /*
                 if (gamepad2.rightBumperWasPressed()) {
                     if (robot.intake.getState().equals("INTAKE")) {
                         robot.intake.stopCommand().schedule();
@@ -46,6 +47,22 @@ public class MainTeleop extends CommandOpMode {
 
                         robot.transfer.reverseTransferCommand().schedule();
                     }
+                }*/
+                if (gamepad2.rightBumperWasPressed()) {
+                    robot.intake.intakeCommand().schedule();
+                    robot.transfer.intakeCommand().schedule();
+                }
+                if (gamepad2.rightBumperWasReleased()) {
+                    robot.intake.stopCommand().schedule();
+                    robot.transfer.disableTransferCommand().schedule();
+                }
+                if (gamepad2.leftBumperWasPressed()) {
+                    robot.intake.reverseCommand().schedule();
+                    robot.transfer.reverseTransferCommand().schedule();
+                }
+                if (gamepad2.leftBumperWasReleased()) {
+                    robot.intake.stopCommand().schedule();
+                    robot.transfer.disableTransferCommand().schedule();
                 }
             }
             if (gamepad2.dpadUpWasPressed()) { robot.intake.raiseRampCommand().schedule(); }

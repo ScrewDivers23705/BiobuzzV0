@@ -88,7 +88,7 @@ public class Shooter {
         this.lookUpTable = new LookUpTable(2); // 2 outputs: RPM and hood position
         // Add entries to the lookup table (distance in cm, RPM, hood position)
         lookUpTable.add(61, 2800, 0.42); // 125cm: 3000 RPM, hood position 0.26 for exmaple
-        lookUpTable.add(80, 300, 0.3);
+        lookUpTable.add(80, 3000, 0.3);
         lookUpTable.add(125, 3100, 0.26);
         lookUpTable.add(175,3280,0.22);
         //TODO find acutal points for the lookuptable

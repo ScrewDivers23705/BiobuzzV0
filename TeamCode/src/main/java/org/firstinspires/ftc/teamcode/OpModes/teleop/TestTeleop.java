@@ -52,7 +52,7 @@ public class TestTeleop extends CommandOpMode {
             telemetry.addData("Shooter RPM", robot.shooter.getCurrentRPM());
             telemetry.addData("Shooter Hood Position", robot.shooter.getCurrentHoodPosition());
             telemetry.addData("Shooter Target RPM", robot.shooter.getTargetRPM());
-            if (robot.shooter.getCurrentRPM() - robot.shooter.getTargetRPM() < 50)
+            if (Math.abs(robot.shooter.getCurrentRPM() - robot.shooter.getTargetRPM()) < 50)
                 gamepad1.rumble(100);
         });
     }
