@@ -20,7 +20,7 @@ public class LookUpCalibration extends CommandOpMode {
     @Override
     public void init() {
         super.init();
-        robot.follower.setPose(new Pose(70,35,0)); // set the robot's pose to the end pose from autonomous
+        robot.follower.setPose(new Pose(58,35,0)); // set the robot's pose to the end pose from autonomous
         robot.shooter.setManualControl(true);
 
         logger.setCurrentLogging(false);

@@ -64,7 +64,17 @@ public class Solo2Tips extends CommandOpMode {
                 robot.transfer.disableTransferCommand(),
                 robot.intake.stopCommand(),
                 follow(robot.follower, robotPaths.leave()),
-                robot.scorer.shootCommand(),
+
+
+
+
+
+
+
+
+
+
+
                 follow(robot.follower, robotPaths.park())
         );
     }
